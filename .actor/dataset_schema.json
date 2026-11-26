@@ -1,0 +1,42 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "url": { "type": "string", "description": "Requested URL." },
+      "finalUrl": { "type": "string", "description": "Final resolved URL after redirects." },
+      "statusCode": { "type": "integer", "description": "HTTP status code." },
+      "seoScore": { "type": "integer", "description": "Overall technical SEO score (0-100)." },
+      "title": { "type": ["string", "null"], "description": "Page <title> text." },
+      "titlePixelWidth": { "type": "integer", "description": "Rendered SERP title pixel width (Roboto 20pt)." },
+      "metaDescriptionLength": { "type": "integer", "description": "Meta description character length." },
+      "h1Count": { "type": "integer", "description": "Number of H1 headings." },
+      "wordCount": { "type": "integer", "description": "Visible word count." },
+      "fleschReadabilityScore": { "type": "number", "description": "Flesch Reading Ease score (0-100)." },
+      "issues": { "type": "array", "description": "Detected SEO issues with severity." }
+    },
+    "required": ["url", "finalUrl", "statusCode", "seoScore", "issues"]
+  },
+  "views": {
+    "overview": {
+      "title": "SEO Audit Overview",
+      "transformation": {
+        "fields": ["finalUrl", "statusCode", "seoScore", "title", "titlePixelWidth", "wordCount", "h1Count", "imagesMissingAlt"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "finalUrl": { "label": "URL", "format": "link" },
+          "statusCode": { "label": "HTTP", "format": "number" },
+          "seoScore": { "label": "Score", "format": "number" },
+          "title": { "label": "Title", "format": "text" },
+          "titlePixelWidth": { "label": "Title px", "format": "number" },
+          "wordCount": { "label": "Words", "format": "number" },
+          "h1Count": { "label": "H1", "format": "number" },
+          "imagesMissingAlt": { "label": "Missing Alt", "format": "number" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Technical SEO Audit Output",
+  "description": "Normalized technical SEO audit reports, SERP pixel widths, readability, crawlability, and issues.",
+  "type": "object",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "SEO Audit Overview",
+      "description": "Table view of audited URLs and SEO scores.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "dataset": {
+      "type": "string",
+      "title": "Full SEO Audit Dataset (JSON)",
+      "description": "Complete JSON dataset of SEO audit metrics and issues.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

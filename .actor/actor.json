@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "seo-audit-mcp-server",
+  "title": "Technical SEO Audit, Sitemap & Headers Analyzer + MCP",
+  "description": "HTTP-only Apify Actor & Standby/Stdio MCP Server for technical SEO audits: Google SERP pixel widths, Flesch readability, canonical/hreflang, JSON-LD, robots.txt, sitemaps, security headers, and 0-100 SEO score.",
+  "version": "0.1",
+  "usesStandbyMode": true,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

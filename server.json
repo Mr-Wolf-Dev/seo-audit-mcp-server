@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Mr-Wolf-Dev/seo-audit-mcp-server",
+  "title": "Technical SEO Audit, Sitemap & Headers Analyzer + MCP",
+  "description": "HTTP-only Apify Actor & MCP Server for technical SEO audits, SERP pixel widths, and sitemaps.",
+  "repository": {
+    "url": "https://github.com/Mr-Wolf-Dev/seo-audit-mcp-server",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mr-wolf-1--seo-audit-mcp-server.apify.actor/mcp"
+    }
+  ]
+}

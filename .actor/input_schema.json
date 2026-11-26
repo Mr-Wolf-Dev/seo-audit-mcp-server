@@ -1,0 +1,28 @@
+{
+  "title": "Technical SEO Audit Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Page URLs to Audit",
+      "type": "array",
+      "description": "List of URLs or domains to audit (e.g. [\"https://apify.com\"]).",
+      "editor": "stringList",
+      "prefill": ["https://apify.com"]
+    },
+    "includeCrawlability": {
+      "title": "Include robots.txt & sitemap.xml",
+      "type": "boolean",
+      "description": "Fetch and inspect site-level robots.txt and XML sitemap URL count.",
+      "default": true
+    },
+    "maxIssuesPerPage": {
+      "title": "Max Issues Per Page",
+      "type": "integer",
+      "description": "Maximum SEO issues to include per page (1-100).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 100
+    }
+  }
+}
