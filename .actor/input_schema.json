@@ -1,25 +1,28 @@
 {
   "title": "Technical SEO Audit Input",
+  "description": "Audit a list of URLs over plain HTTP: SERP title/description pixel width, readability, soft 404, canonical, noindex, hreflang, headings, image alt, links, OpenGraph, JSON-LD, security headers, robots.txt and sitemap, with a 0-100 SEO score per page.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "urls": {
       "title": "Page URLs to Audit",
       "type": "array",
-      "description": "List of URLs or domains to audit (e.g. [\"https://apify.com\"]).",
+      "description": "List of URLs or bare domains to audit (e.g. [\"https://apify.com\"]). https:// is added when missing; duplicates are audited once.",
       "editor": "stringList",
-      "prefill": ["https://apify.com"]
+      "prefill": ["https://apify.com"],
+      "default": ["https://apify.com"]
     },
     "includeCrawlability": {
       "title": "Include robots.txt & sitemap.xml",
       "type": "boolean",
       "description": "Fetch and inspect site-level robots.txt and XML sitemap URL count.",
-      "default": true
+      "default": true,
+      "sectionCaption": "Options"
     },
     "maxIssuesPerPage": {
       "title": "Max Issues Per Page",
       "type": "integer",
-      "description": "Maximum SEO issues to include per page (1-100).",
+      "description": "Maximum SEO issues to list per page (1-100). The SEO score still counts every issue.",
       "default": 50,
       "minimum": 1,
       "maximum": 100

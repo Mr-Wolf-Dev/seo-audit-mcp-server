@@ -26,16 +26,25 @@ export function createConfiguredMcpServer(deps: McpServerDependencies): McpServe
         'Run a full HTTP-only technical SEO audit on a URL: SERP pixel widths, Flesch readability, headings, canonical, hreflang, OpenGraph, JSON-LD, missing image alt, security headers, robots.txt/sitemap, and 0-100 SEO score.',
       inputSchema: {
         url: z.string().min(1).describe('Target URL or domain (e.g. "https://apify.com")'),
-        includeCrawlability: z.boolean().optional().describe('Also check robots.txt and sitemap.xml (default true)'),
+        includeCrawlability: z
+          .boolean()
+          .optional()
+          .describe('Also check robots.txt and sitemap.xml (default true)'),
       },
     },
     async ({ url, includeCrawlability }) => {
       const normalized = normalizeAuditUrl(url);
       const report = await auditSingleUrl(normalized, deps.source, includeCrawlability ?? true);
-      await deps.billing.charge('mcp-query', 1);
+      // No response at all: report a tool error, not billed. HTTP 4xx/5xx pages are a
+      // valid audit result (HTTP_ERROR issue) but are not billed either.
+      const unreachable = report.statusCode === null;
+      if (report.error === null) {
+        await deps.billing.charge('mcp-query', 1);
+      }
 
       return {
         content: [{ type: 'text', text: JSON.stringify(report, null, 2) }],
+        ...(unreachable ? { isError: true } : {}),
       };
     },
   );
@@ -94,6 +103,7 @@ export function createConfiguredMcpServer(deps: McpServerDependencies): McpServe
         comparisons.push({
           url: report.finalUrl,
           statusCode: report.statusCode,
+          error: report.error,
           seoScore: report.seoScore,
           titleLength: report.titleLength,
           titlePixelWidth: report.titlePixelWidth,
@@ -106,10 +116,17 @@ export function createConfiguredMcpServer(deps: McpServerDependencies): McpServe
           criticalIssues: report.issues.filter((i) => i.severity === 'critical').length,
         });
       }
-      await deps.billing.charge('mcp-query', 1);
+      if (comparisons.some((c) => c.error === null)) {
+        await deps.billing.charge('mcp-query', 1);
+      }
 
       return {
-        content: [{ type: 'text', text: JSON.stringify({ count: comparisons.length, pages: comparisons }, null, 2) }],
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify({ count: comparisons.length, pages: comparisons }, null, 2),
+          },
+        ],
       };
     },
   );

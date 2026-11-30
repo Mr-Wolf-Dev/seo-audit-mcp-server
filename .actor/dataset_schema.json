@@ -4,37 +4,232 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "type": "object",
     "properties": {
-      "url": { "type": "string", "description": "Requested URL." },
-      "finalUrl": { "type": "string", "description": "Final resolved URL after redirects." },
-      "statusCode": { "type": "integer", "description": "HTTP status code." },
-      "seoScore": { "type": "integer", "description": "Overall technical SEO score (0-100)." },
-      "title": { "type": ["string", "null"], "description": "Page <title> text." },
-      "titlePixelWidth": { "type": "integer", "description": "Rendered SERP title pixel width (Roboto 20pt)." },
-      "metaDescriptionLength": { "type": "integer", "description": "Meta description character length." },
-      "h1Count": { "type": "integer", "description": "Number of H1 headings." },
-      "wordCount": { "type": "integer", "description": "Visible word count." },
-      "fleschReadabilityScore": { "type": "number", "description": "Flesch Reading Ease score (0-100)." },
-      "issues": { "type": "array", "description": "Detected SEO issues with severity." }
+      "url": {
+        "type": "string",
+        "description": "Requested URL."
+      },
+      "finalUrl": {
+        "type": "string",
+        "description": "Final resolved URL after redirects."
+      },
+      "statusCode": {
+        "type": ["integer", "null"],
+        "description": "HTTP status code; null when the URL returned no response (DNS/network error/timeout)."
+      },
+      "seoScore": {
+        "type": ["integer", "null"],
+        "description": "Overall technical SEO score (0-100); null when the URL could not be fetched."
+      },
+      "title": {
+        "type": ["string", "null"],
+        "description": "Page <title> text."
+      },
+      "titlePixelWidth": {
+        "type": "integer",
+        "description": "Estimated SERP title pixel width (Roboto, size 20)."
+      },
+      "metaDescriptionLength": {
+        "type": "integer",
+        "description": "Meta description character length."
+      },
+      "h1Count": {
+        "type": "integer",
+        "description": "Number of H1 headings."
+      },
+      "wordCount": {
+        "type": "integer",
+        "description": "Visible word count."
+      },
+      "fleschReadabilityScore": {
+        "type": "number",
+        "description": "Flesch Reading Ease score (0-100)."
+      },
+      "issues": {
+        "type": "array",
+        "description": "Detected SEO issues with severity (critical, warning, info).",
+        "items": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": ["critical", "warning", "info"]
+            },
+            "message": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "titleLength": {
+        "type": "integer",
+        "description": "Title length in characters."
+      },
+      "metaDescription": {
+        "type": ["string", "null"],
+        "description": "Meta description content."
+      },
+      "metaDescriptionPixelWidth": {
+        "type": "integer",
+        "description": "Estimated SERP description pixel width (Roboto, size 14)."
+      },
+      "canonicalUrl": {
+        "type": ["string", "null"],
+        "description": "rel=canonical href."
+      },
+      "robotsMeta": {
+        "type": ["string", "null"],
+        "description": "meta robots content."
+      },
+      "xRobotsTag": {
+        "type": ["string", "null"],
+        "description": "X-Robots-Tag response header."
+      },
+      "lang": {
+        "type": ["string", "null"],
+        "description": "html lang attribute."
+      },
+      "hreflangCount": {
+        "type": "integer",
+        "description": "Number of link rel=alternate hreflang tags."
+      },
+      "h1Texts": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Text of each H1."
+      },
+      "h2Count": {
+        "type": "integer",
+        "description": "Number of H2 headings."
+      },
+      "isSoft404": {
+        "type": "boolean",
+        "description": "HTTP 200 page that looks like a not-found page."
+      },
+      "imagesTotal": {
+        "type": "integer",
+        "description": "Number of img tags."
+      },
+      "imagesMissingAlt": {
+        "type": "integer",
+        "description": "Images without alt or with an empty alt."
+      },
+      "internalLinksCount": {
+        "type": "integer",
+        "description": "Links to the same host."
+      },
+      "externalLinksCount": {
+        "type": "integer",
+        "description": "Links to other hosts."
+      },
+      "openGraphTags": {
+        "type": "object",
+        "description": "og:* meta tags (property -> content)."
+      },
+      "jsonLdTypes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Top-level JSON-LD @type values."
+      },
+      "securityHeaders": {
+        "type": "object",
+        "description": "Presence of HSTS, CSP, X-Frame-Options and X-Content-Type-Options headers.",
+        "properties": {
+          "hsts": {
+            "type": "boolean"
+          },
+          "csp": {
+            "type": "boolean"
+          },
+          "xFrameOptions": {
+            "type": "boolean"
+          },
+          "xContentTypeOptions": {
+            "type": "boolean"
+          }
+        }
+      },
+      "robotsTxtFound": {
+        "type": ["boolean", "null"],
+        "description": "robots.txt found at the site root; null when includeCrawlability is false."
+      },
+      "sitemapUrlsCount": {
+        "type": ["integer", "null"],
+        "description": "<loc> entries in the first declared sitemap or /sitemap.xml; null when includeCrawlability is false."
+      },
+      "auditedAt": {
+        "type": "string",
+        "description": "ISO timestamp of the audit."
+      },
+      "error": {
+        "type": ["string", "null"],
+        "description": "Why the URL was not billed: network error (no response) or HTTP 4xx/5xx status. null for a successful audit."
+      }
     },
-    "required": ["url", "finalUrl", "statusCode", "seoScore", "issues"]
+    "required": ["url", "finalUrl", "statusCode", "seoScore", "issues", "error"]
   },
   "views": {
     "overview": {
       "title": "SEO Audit Overview",
+      "description": "One row per audited URL: final URL, HTTP status, 0-100 SEO score, title and its pixel width, word count, H1 count and images missing alt.",
       "transformation": {
-        "fields": ["finalUrl", "statusCode", "seoScore", "title", "titlePixelWidth", "wordCount", "h1Count", "imagesMissingAlt"]
+        "fields": [
+          "finalUrl",
+          "statusCode",
+          "seoScore",
+          "error",
+          "title",
+          "titlePixelWidth",
+          "wordCount",
+          "h1Count",
+          "imagesMissingAlt"
+        ]
       },
       "display": {
         "component": "table",
         "properties": {
-          "finalUrl": { "label": "URL", "format": "link" },
-          "statusCode": { "label": "HTTP", "format": "number" },
-          "seoScore": { "label": "Score", "format": "number" },
-          "title": { "label": "Title", "format": "text" },
-          "titlePixelWidth": { "label": "Title px", "format": "number" },
-          "wordCount": { "label": "Words", "format": "number" },
-          "h1Count": { "label": "H1", "format": "number" },
-          "imagesMissingAlt": { "label": "Missing Alt", "format": "number" }
+          "finalUrl": {
+            "label": "URL",
+            "format": "link"
+          },
+          "statusCode": {
+            "label": "HTTP",
+            "format": "number"
+          },
+          "seoScore": {
+            "label": "Score",
+            "format": "number"
+          },
+          "error": {
+            "label": "Error",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "titlePixelWidth": {
+            "label": "Title px",
+            "format": "number"
+          },
+          "wordCount": {
+            "label": "Words",
+            "format": "number"
+          },
+          "h1Count": {
+            "label": "H1",
+            "format": "number"
+          },
+          "imagesMissingAlt": {
+            "label": "Missing Alt",
+            "format": "number"
+          }
         }
       }
     }

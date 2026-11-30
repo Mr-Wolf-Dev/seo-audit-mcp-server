@@ -340,6 +340,7 @@ export function analyzeSeoPage(
     robotsTxtFound,
     sitemapUrlsCount,
     issues,
+    error: null,
     auditedAt: new Date().toISOString(),
   };
 }

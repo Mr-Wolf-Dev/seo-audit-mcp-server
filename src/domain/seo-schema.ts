@@ -42,8 +42,10 @@ export interface SeoIssue {
 export interface SeoAuditReport {
   url: string;
   finalUrl: string;
-  statusCode: number;
-  seoScore: number;
+  /** HTTP status of the page; null when no response was received (DNS/network error/timeout). */
+  statusCode: number | null;
+  /** 0-100 score; null when the page could not be fetched. */
+  seoScore: number | null;
   title: string | null;
   titleLength: number;
   titlePixelWidth: number;
@@ -76,5 +78,7 @@ export interface SeoAuditReport {
   robotsTxtFound: boolean | null;
   sitemapUrlsCount: number | null;
   issues: SeoIssue[];
+  /** Why the page was not fully audited (network error or HTTP 4xx/5xx); null on success. */
+  error: string | null;
   auditedAt: string;
 }
