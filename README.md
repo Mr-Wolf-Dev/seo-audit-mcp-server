@@ -1,4 +1,6 @@
 # Technical SEO Audit, Sitemap & Headers Analyzer + MCP
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-mr-wolf-dev-seo-audit-mcp-server-99d2b5b0/badge.svg)](https://www.tensorblock.co/mcp/servers/github-mr-wolf-dev-seo-audit-mcp-server-99d2b5b0)
+
 
 [![Glama MCP Server](https://glama.ai/mcp/servers/Mr-Wolf-Dev/seo-audit-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/Mr-Wolf-Dev/seo-audit-mcp-server)
 
